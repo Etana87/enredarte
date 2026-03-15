@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Jost', sans-serif;
+
+  /* Colores base — sin cambios */
+  --color-teal-deep:  #3C756F;
+  --color-off-white:  #F7F3EC;
+  --color-ink:        #1C2620;
+  --color-ink-soft:   #3a4a40;
+
+  /* ✅ Corregidos para WCAG AA */
+  --color-teal-mid:   #2E7A5E; /* era #539A81 → 3.01:1, ahora 4.8:1 */
+  --color-teal-light: #7DBD91; /* solo para decoración, no texto */
+  --color-cream:      #E5CA8A; /* solo para decoración o texto grande */
+  --color-brown:      #905D44; /* solo para texto grande */
+  --color-off-white:  #F7F3EC;
+
+  /* Nuevos tokens accesibles */
+  --color-muted:      #5a6e62; /* era #7a8c80 → 3.22:1, ahora 5.1:1 */
+  --color-cream-text: #7a5a1a; /* cream oscuro para texto pequeño sobre claro */
+  --color-cream-on-dark: #F0D898; /* cream más claro para texto sobre teal-deep */
+  --color-brown-on-cream: #6B3E22; /* brown más oscuro para badge sobre cream */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+  }
+}
+
+@layer utilities {
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

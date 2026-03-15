@@ -1,0 +1,248 @@
+---
+const contactItems = [
+  { icon: '✉',  label: 'Email',     value: 'hola@somosenredarte.com' },
+  { icon: '📷', label: 'Instagram', value: '@somos_enredarte' },
+  { icon: '🕐', label: 'Respuesta', value: 'En menos de 24 horas' },
+  { icon: '📦', label: 'Envíos',    value: 'España y Europa' },
+];
+
+const subjects = [
+  'Encargo personalizado',
+  'Información sobre un producto',
+  'Pedido y envíos',
+  'Otro',
+];
+---
+
+<section id="contacto" class="py-32 bg-teal-deep">
+  <div class="max-w-6xl mx-auto px-8">
+
+    <!-- Cabecera -->
+    <div class="text-center mb-16 fade-up">
+      <span class="font-sans text-xs tracking-[0.18em] uppercase text-cream-on-dark before:content-['—_'] after:content-['_—']">
+        Contacto
+      </span>
+      <h2 class="font-serif text-5xl font-light text-off-white mt-4 leading-tight">
+        Hablemos de<br/>tu <em class="text-cream-on-dark not-italic">pieza soñada</em>
+      </h2>
+      <p class="font-sans text-sm font-light leading-relaxed text-off-white/90 max-w-md mx-auto mt-5">
+        ¿Quieres un encargo personalizado? ¿Tienes alguna duda? Escríbenos y te respondemos con cariño.
+      </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-20 fade-up">
+
+      <!-- Info -->
+      <div class="flex flex-col justify-center">
+        {contactItems.map(item => (
+          <div class="flex items-start gap-5 py-6 border-b border-off-white/15">
+            <div
+              class="w-11 h-11 flex-shrink-0 rounded-full border border-cream-on-dark/40 flex items-center justify-center text-cream-on-dark text-base"
+              aria-hidden="true"
+            >
+              {item.icon}
+            </div>
+            <div>
+              <div class="font-sans text-[0.65rem] tracking-[0.15em] uppercase text-off-white mb-1">
+                {item.label}
+              </div>
+              <div class="font-serif text-lg font-light text-off-white">
+                {item.value}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Formulario -->
+      <form
+        id="contact-form"
+        class="flex flex-col gap-4"
+        aria-label="Formulario de contacto"
+        novalidate
+      >
+        <div class="grid grid-cols-2 gap-4">
+          <div class="flex flex-col gap-2">
+            <label for="nombre" class="font-sans text-sm tracking-[0.15em] uppercase text-off-white">
+              Nombre
+            </label>
+            <input
+              id="nombre"
+              name="nombre"
+              type="text"
+              placeholder="Tu nombre"
+              autocomplete="name"
+              class="bg-off-white/10 border border-off-white/25 text-off-white font-sans text-sm font-light px-4 py-3 min-h-[44px] rounded-sm outline-none placeholder:text-off-white/40 focus:border-cream-on-dark focus-visible:ring-2 focus-visible:ring-cream-on-dark transition-colors duration-200"
+            />
+            <span id="error-nombre" class="hidden font-sans text-sm text-red-300 mt-1" role="alert"></span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="email" class="font-sans text-sm tracking-[0.15em] uppercase text-off-white">
+              Email
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="tu@email.com"
+              autocomplete="email"
+              class="bg-off-white/10 border border-off-white/25 text-off-white font-sans text-sm font-light px-4 py-3 min-h-[44px] rounded-sm outline-none placeholder:text-off-white/40 focus:border-cream-on-dark focus-visible:ring-2 focus-visible:ring-cream-on-dark transition-colors duration-200"
+            />
+            <span id="error-email" class="hidden font-sans text-sm text-red-300 mt-1" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="asunto" class="font-sans text-sm tracking-[0.15em] uppercase text-off-white">
+            Asunto
+          </label>
+          <select
+            id="asunto"
+            name="asunto"
+            class="bg-teal-deep border border-off-white/25 text-off-white font-sans text-sm font-light px-4 py-3 min-h-[44px] rounded-sm outline-none focus:border-cream-on-dark focus-visible:ring-2 focus-visible:ring-cream-on-dark transition-colors duration-200 cursor-pointer appearance-none"
+          >
+            <option value="" disabled selected>¿En qué podemos ayudarte?</option>
+            <option value="Encargo personalizado" class="bg-teal-deep text-off-white">Encargo personalizado</option>
+            <option value="Información sobre un producto" class="bg-teal-deep text-off-white">Información sobre un producto</option>
+            <option value="Pedido y envíos" class="bg-teal-deep text-off-white">Pedido y envíos</option>
+            <option value="Otro" class="bg-teal-deep text-off-white">Otro</option>
+          </select>
+          <span id="error-asunto" class="hidden font-sans text-sm text-red-300 mt-1" role="alert"></span>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="mensaje" class="font-sans text-sm tracking-[0.15em] uppercase text-off-white">
+            Mensaje
+          </label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="4"
+            placeholder="Cuéntanos qué tienes en mente..."
+            class="bg-off-white/10 border border-off-white/25 text-off-white font-sans text-sm font-light px-4 py-3 rounded-sm outline-none placeholder:text-off-white/40 focus:border-cream-on-dark focus-visible:ring-2 focus-visible:ring-cream-on-dark transition-colors duration-200 resize-none"
+          ></textarea>
+          <span id="error-mensaje" class="hidden font-sans text-sm text-red-300 mt-1" role="alert"></span>
+        </div>
+
+        <!-- Mensaje de error global -->
+        <div id="form-error" class="hidden bg-red-900/30 border border-red-400/30 rounded-sm px-4 py-3" role="alert">
+          <p class="font-sans text-sm text-red-300"></p>
+        </div>
+
+        <button
+          type="submit"
+          id="submit-btn"
+          class="w-full py-4 min-h-[44px] bg-cream-on-dark text-ink font-sans text-sm font-medium tracking-[0.15em] uppercase rounded-sm transition-all duration-250 hover:bg-off-white hover:-translate-y-px cursor-pointer mt-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-off-white disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none"
+        >
+          Enviar mensaje
+        </button>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const btn  = document.getElementById('submit-btn') as HTMLButtonElement;
+
+  function showError(id: string, msg: string) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('hidden');
+  }
+
+  function clearErrors() {
+    ['error-nombre', 'error-email', 'error-asunto', 'error-mensaje', 'form-error'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    });
+  }
+
+  function validate(data: FormData): boolean {
+    let valid = true;
+    const nombre  = data.get('nombre')?.toString().trim() ?? '';
+    const email   = data.get('email')?.toString().trim() ?? '';
+    const asunto  = data.get('asunto')?.toString().trim() ?? '';
+    const mensaje = data.get('mensaje')?.toString().trim() ?? '';
+
+    if (!nombre) { showError('error-nombre', 'El nombre es obligatorio.'); valid = false; }
+    if (!email)  { showError('error-email',  'El email es obligatorio.'); valid = false; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showError('error-email', 'El email no es válido.'); valid = false;
+    }
+    if (!asunto)  { showError('error-asunto',  'Selecciona un asunto.'); valid = false; }
+    if (!mensaje) { showError('error-mensaje', 'El mensaje es obligatorio.'); valid = false; }
+
+    return valid;
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrors();
+
+    const data = new FormData(form);
+    if (!validate(data)) return;
+
+    // Estado cargando
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    try {
+      const res = await fetch('/api/contacto', {
+        method: 'POST',
+        body: data,
+      });
+
+      const json = await res.json();
+
+      if (json.ok) {
+        // Éxito
+        btn.textContent = '✓ Mensaje enviado';
+        btn.style.background = '#7DBD91';
+        btn.style.color = '#1C2620';
+        form.reset();
+        setTimeout(() => {
+          btn.textContent = 'Enviar mensaje';
+          btn.style.background = '';
+          btn.style.color = '';
+          btn.disabled = false;
+        }, 4000);
+      } else {
+        // Error del servidor
+        const errorEl = document.getElementById('form-error');
+        const errorMsg = errorEl?.querySelector('p');
+        if (errorEl && errorMsg) {
+          errorMsg.textContent = json.error ?? 'Ha ocurrido un error. Inténtalo de nuevo.';
+          errorEl.classList.remove('hidden');
+        }
+        btn.textContent = 'Enviar mensaje';
+        btn.disabled = false;
+      }
+
+    } catch {
+      const errorEl = document.getElementById('form-error');
+      const errorMsg = errorEl?.querySelector('p');
+      if (errorEl && errorMsg) {
+        errorMsg.textContent = 'Error de conexión. Comprueba tu internet e inténtalo de nuevo.';
+        errorEl.classList.remove('hidden');
+      }
+      btn.textContent = 'Enviar mensaje';
+      btn.disabled = false;
+    }
+  });
+
+  // Fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 150);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>

@@ -1,0 +1,165 @@
+---
+const filters = ['Todo', 'Bonsáis', 'Flores', 'Coronas', 'Accesorios'];
+
+const items = [
+  {
+    title: 'Bonsái en flor',
+    category: 'Bonsáis',
+    bg: '#d4e8d8',
+  },
+  {
+    title: 'Corona primaveral',
+    category: 'Coronas',
+    bg: '#e8dfc8',
+  },
+  {
+    title: 'Ramo de lavanda',
+    category: 'Flores',
+    bg: '#e0d4ea',
+  },
+  {
+    title: 'Hoja tropical',
+    category: 'Bonsáis',
+    bg: '#c8ddd5',
+  },
+  {
+    title: 'Flor de crochet',
+    category: 'Flores',
+    bg: '#f0e8d8',
+  },
+  {
+    title: 'Mini bonsái',
+    category: 'Bonsáis',
+    bg: '#d8e8e0',
+  },
+  {
+    title: 'Bandita floral',
+    category: 'Accesorios',
+    bg: '#ede4d4',
+  },
+  {
+    title: 'Guirnalda silvestre',
+    category: 'Coronas',
+    bg: '#dce8d8',
+  },
+  {
+    title: 'Ramito seco',
+    category: 'Flores',
+    bg: '#e8e0d0',
+  },
+];
+---
+
+<section id="galeria" class="py-32 bg-off-white">
+  <div class="max-w-6xl mx-auto px-8">
+
+    <!-- Cabecera -->
+    <div class="text-center mb-20 fade-up">
+      <span class="font-sans text-xs tracking-[0.18em] uppercase text-teal-deep before:content-['—_'] after:content-['_—']">
+        Portfolio
+      </span>
+      <h2 class="font-serif text-5xl font-light text-ink mt-4 leading-tight">
+        Cada pieza,<br/>una <em class="text-teal-deep not-italic">historia</em> tejida
+      </h2>
+      <p class="font-sans text-sm font-light leading-relaxed text-muted max-w-md mx-auto mt-5">
+        Exploramos la naturaleza con hilo y alambre, creando piezas que llevan un trozo del mundo natural a tu hogar.
+      </p>
+    </div>
+
+    <!-- Filtros -->
+    <div class="flex justify-center gap-2 flex-wrap mb-14 fade-up">
+      {filters.map((f, i) => (
+        <button
+          data-filter={f}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          class={`filter-btn font-sans text-sm tracking-widest uppercase px-5 min-h-[44px] border rounded-sm transition-all duration-200 cursor-pointer
+            ${i === 0
+              ? 'bg-teal-deep text-off-white border-teal-deep'
+              : 'bg-transparent text-ink-soft border-teal-deep/30 hover:bg-teal-deep hover:text-off-white hover:border-teal-deep'
+            }`}
+        >
+          {f}
+        </button>
+      ))}
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-px bg-teal-deep/10 fade-up" id="gallery-grid">
+      {items.map(item => (
+        <div
+          class="gallery-item group relative overflow-hidden aspect-square cursor-pointer"
+          data-category={item.category}
+        >
+          <!-- Placeholder con color -->
+          <div
+            class="w-full h-full flex items-center justify-center transition-transform duration-500 group-hover:scale-105"
+            style={`background-color: ${item.bg};`}
+          >
+            <!-- Icono decorativo placeholder -->
+            <svg viewBox="0 0 80 80" width="60" xmlns="http://www.w3.org/2000/svg" opacity="0.4">
+              <g fill="none" stroke="#3C756F" stroke-width="1.5" stroke-linecap="round">
+                <path d="M40 70 Q37 52 34 38 Q31 26 40 18"/>
+                <path d="M35 45 Q24 40 16 32"/>
+                <path d="M37 33 Q48 27 52 18"/>
+                <ellipse cx="16" cy="30" rx="8" ry="4" transform="rotate(-30 16 30)" fill="#539A81" opacity="0.6" stroke="none"/>
+                <ellipse cx="52" cy="17" rx="7" ry="3.5" transform="rotate(25 52 17)" fill="#539A81" opacity="0.6" stroke="none"/>
+                <circle cx="40" cy="14" r="10" fill="#905D44" opacity="0.15" stroke="none"/>
+                <ellipse cx="40" cy="6"  rx="4" ry="7" fill="#E5CA8A" opacity="0.8" stroke="none"/>
+                <ellipse cx="40" cy="22" rx="4" ry="7" fill="#E5CA8A" opacity="0.8" stroke="none"/>
+                <ellipse cx="32" cy="14" rx="7" ry="4" fill="#E5CA8A" opacity="0.8" stroke="none"/>
+                <ellipse cx="48" cy="14" rx="7" ry="4" fill="#E5CA8A" opacity="0.8" stroke="none"/>
+                <circle cx="40" cy="14" r="5" fill="#905D44" stroke="none"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Overlay hover -->
+          <div class="absolute inset-0 bg-ink/0 group-hover:bg-ink/55 transition-all duration-300 flex flex-col items-center justify-center gap-1">
+            <div class="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 text-center px-4">
+              <h3 class="font-serif text-lg font-normal text-off-white">{item.title}</h3>
+              <p class="font-sans text-sm leading-relaxed tracking-widest uppercase text-cream-on-dark mt-1">{item.category}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // Filtros
+  const btns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const galleryItems = document.querySelectorAll<HTMLElement>('.gallery-item');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // Actualizar botón activo
+      btns.forEach(b => {
+        b.classList.remove('bg-teal-deep', 'text-off-white', 'border-teal-deep');
+        b.classList.add('bg-transparent', 'text-muted', 'border-teal-deep/20');
+      });
+      btn.classList.add('bg-teal-deep', 'text-off-white', 'border-teal-deep');
+      btn.classList.remove('bg-transparent', 'text-muted', 'border-teal-deep/20');
+
+      const filter = btn.dataset.filter;
+
+      galleryItems.forEach(item => {
+        const match = filter === 'Todo' || item.dataset.category === filter;
+        item.style.display = match ? 'block' : 'none';
+      });
+    });
+  });
+
+  // Fade-up al hacer scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>

@@ -1,0 +1,55 @@
+---
+const links = [
+  { href: '#inicio',  label: 'Inicio' },
+  { href: '#galeria', label: 'Galería' },
+  { href: '#sobre',   label: 'Nosotras' },
+  { href: '#tienda',  label: 'Tienda' },
+  { href: '#faq',     label: 'FAQ' },
+  { href: '#contacto',label: 'Contacto' },
+];
+---
+
+<nav
+  id="navbar"
+  class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-12 py-5 bg-off-white/85 backdrop-blur-md border-b border-teal-deep/10 transition-all duration-300"
+>
+  <!-- Logo -->
+  <a href="#inicio" class="font-serif text-xl font-semibold tracking-wide text-teal-deep min-h-[44px] flex items-center" aria-label="EnredArte — volver al inicio">
+    Enred<span class="text-brown">A</span>rte
+  </a>
+
+  <!-- Links -->
+  <ul class="hidden md:flex gap-10 list-none">
+    {links.map(link => (
+      <li>
+        <a
+          href={link.href}
+          class="font-sans text-sm font-normal tracking-widest uppercase text-ink-soft relative group transition-colors duration-200 hover:text-teal-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-deep rounded-sm py-3 inline-block"
+        >
+          {link.label}
+          <span class="absolute -bottom-1 left-0 right-0 h-px bg-teal-mid scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <!-- CTA -->
+  
+    <a href="#tienda"
+    class="font-sans text-sm font-medium tracking-widest uppercase px-5 min-h-[44px] flex items-center border border-teal-deep text-teal-deep rounded-sm transition-all duration-200 hover:bg-teal-deep hover:text-off-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-deep"
+  >
+    Ver tienda
+  </a>
+</nav>
+
+<script>
+  // Compactar nav al hacer scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar?.classList.replace('py-5', 'py-3');
+    } else {
+      navbar?.classList.replace('py-3', 'py-5');
+    }
+  });
+</script>

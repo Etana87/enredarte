@@ -1,17 +1,24 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Strip from '../components/Strip.astro';
+import Galeria from '../components/Galeria.astro';
+import Sobre from '../components/Sobre.astro';
+import Tienda from '../components/Tienda.astro';
+import FAQ from '../components/FAQ.astro';
+import Contacto from '../components/Contacto.astro';
+import Footer from '../components/Footer.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <Nav />
+  <Hero />
+  <Strip />
+  <Galeria />
+  <Sobre />
+  <Tienda />
+  <FAQ />
+  <Contacto />
+  <Footer />
+</Layout>

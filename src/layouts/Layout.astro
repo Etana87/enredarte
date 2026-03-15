@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Somos EnredArte — Manualidades de Hilo y Alambre",
+  description = "Piezas únicas de crochet y alambre inspiradas en la naturaleza. Bonsáis, flores, guirnaldas y accesorios hechos a mano.",
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#F7F3EC] text-[#1C2620] overflow-x-hidden">
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --teal-deep:  #3C756F;
+    --teal-mid:   #539A81;
+    --teal-light: #7DBD91;
+    --cream:      #E5CA8A;
+    --brown:      #905D44;
+    --off-white:  #F7F3EC;
+    --ink:        #1C2620;
+    --ink-soft:   #3a4a40;
+    --muted:      #7a8c80;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+  .font-sans  { font-family: 'Jost', sans-serif; }
+
+  /* Animación fade-up al hacer scroll */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>

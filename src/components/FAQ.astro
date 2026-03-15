@@ -1,0 +1,145 @@
+---
+const faqs = [
+  {
+    question: '¿Todos los productos están hechos a mano?',
+    answer: 'Sí, absolutamente. Cada pieza la creamos nosotros desde cero, con materiales seleccionados y mucho mimo. No hay dos piezas iguales — cada una tiene su propio carácter.',
+  },
+  {
+    question: '¿Hacéis encargos personalizados?',
+    answer: 'Por supuesto, es una de nuestras partes favoritas. Puedes escribirnos a través del formulario de contacto contándonos qué tienes en mente — tamaño, colores, tipo de pieza — y te preparamos un presupuesto sin compromiso.',
+  },
+  {
+    question: '¿Cuánto tarda en llegar un pedido?',
+    answer: 'Los productos disponibles en tienda se envían en un plazo de 3 a 5 días laborables. Los encargos personalizados dependen de la complejidad de la pieza, pero solemos tener un plazo de 1 a 3 semanas. Te informamos siempre antes de confirmar.',
+  },
+  {
+    question: '¿Enviáis fuera de España?',
+    answer: 'Sí, enviamos a toda Europa. Los gastos de envío varían según el destino y se calculan al finalizar el pedido. Si tienes alguna duda sobre el envío a tu país, escríbenos y te lo confirmamos.',
+  },
+  {
+    question: '¿Qué materiales utilizáis?',
+    answer: 'Trabajamos principalmente con hilo de algodón, lana merino y alambre de distintos calibres. Todos nuestros materiales son de calidad artesanal, seleccionados por su textura, durabilidad y tonos naturales.',
+  },
+];
+---
+
+<section id="faq" class="py-32 bg-[#eef4ee]">
+  <div class="max-w-3xl mx-auto px-8">
+
+    <!-- Cabecera -->
+    <div class="text-center mb-16 fade-up">
+      <span class="font-sans text-sm tracking-[0.18em] uppercase text-teal-deep before:content-['—_'] after:content-['_—']">
+        Preguntas frecuentes
+      </span>
+      <h2 class="font-serif text-5xl font-light text-ink mt-4 leading-tight">
+        Todo lo que<br/>necesitas <em class="text-teal-deep not-italic">saber</em>
+      </h2>
+      <p class="font-sans text-sm font-light leading-relaxed text-muted max-w-md mx-auto mt-5">
+        Si no encuentras la respuesta que buscas, escríbenos sin dudarlo.
+      </p>
+    </div>
+
+    <!-- Acordeón -->
+    <div class="flex flex-col gap-px fade-up" role="list">
+      {faqs.map((faq, i) => (
+        <div
+          class="faq-item bg-off-white border-b border-teal-deep/10"
+          role="listitem"
+        >
+          <button
+            class="faq-trigger w-full flex items-center justify-between gap-6 px-6 py-5 min-h-[44px] text-left transition-colors duration-200 hover:bg-teal-deep/5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-teal-deep"
+            aria-expanded="false"
+            aria-controls={`faq-answer-${i}`}
+            id={`faq-trigger-${i}`}
+          >
+            <span class="font-serif text-lg font-normal text-ink">
+              {faq.question}
+            </span>
+            <span
+              class="faq-icon flex-shrink-0 w-6 h-6 rounded-full border border-teal-deep/30 flex items-center justify-center text-teal-deep transition-transform duration-300"
+              aria-hidden="true"
+            >
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </button>
+
+          <div
+            id={`faq-answer-${i}`}
+            role="region"
+            aria-labelledby={`faq-trigger-${i}`}
+            class="faq-answer overflow-hidden max-h-0 transition-all duration-400 ease-in-out"
+          >
+            <p class="font-sans text-sm font-light leading-relaxed text-muted px-6 pb-6 pt-1">
+              {faq.answer}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- CTA al final -->
+    <div class="text-center mt-14 fade-up">
+      <p class="font-sans text-sm font-light text-muted mb-5">
+        ¿Tienes alguna otra pregunta?
+      </p>
+      
+      <a href="#contacto"
+        class="font-sans text-sm font-medium tracking-widest uppercase px-8 min-h-[44px] inline-flex items-center border border-teal-deep text-teal-deep rounded-sm transition-all duration-200 hover:bg-teal-deep hover:text-off-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-deep"
+      >
+        Escríbenos
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // Acordeón
+  document.querySelectorAll<HTMLButtonElement>('.faq-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      const answerId = trigger.getAttribute('aria-controls');
+      const answer = answerId ? document.getElementById(answerId) : null;
+      const icon = trigger.querySelector('.faq-icon');
+
+      // Cerrar todos los demás
+      document.querySelectorAll<HTMLButtonElement>('.faq-trigger').forEach(t => {
+        if (t !== trigger) {
+          t.setAttribute('aria-expanded', 'false');
+          const id = t.getAttribute('aria-controls');
+          const a = id ? document.getElementById(id) : null;
+          const ic = t.querySelector('.faq-icon');
+          if (a) a.style.maxHeight = '0px';
+          if (ic) (ic as HTMLElement).style.transform = 'rotate(0deg)';
+        }
+      });
+
+      // Toggle el actual
+      if (answer) {
+        if (expanded) {
+          trigger.setAttribute('aria-expanded', 'false');
+          answer.style.maxHeight = '0px';
+          if (icon) (icon as HTMLElement).style.transform = 'rotate(0deg)';
+        } else {
+          trigger.setAttribute('aria-expanded', 'true');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+          if (icon) (icon as HTMLElement).style.transform = 'rotate(45deg)';
+        }
+      }
+    });
+  });
+
+  // Fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 150);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>

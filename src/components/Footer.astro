@@ -1,0 +1,58 @@
+---
+const links = [
+  { href: '#inicio',   label: 'Inicio' },
+  { href: '#galeria',  label: 'Galería' },
+  { href: '#tienda',   label: 'Tienda' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+
+<footer class="bg-ink py-12">
+  <div class="max-w-6xl mx-auto px-8">
+
+    <!-- Fila principal -->
+    <div class="flex flex-col md:flex-row items-center justify-between gap-8 mb-10">
+
+      <!-- Logo -->
+      <a href="#inicio" class="font-serif text-xl font-semibold text-off-white tracking-wide min-h-[44px] flex items-center">
+        Enred<span class="text-cream">A</span>rte
+      </a>
+
+      <!-- Links -->
+      <ul class="flex gap-8 list-none">
+        {links.map(link => (
+          <li>
+            
+            <a href={link.href}
+              class="font-sans text-sm tracking-widest uppercase text-off-white/40 transition-colors duration-200 hover:text-cream py-3 inline-block"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Instagram -->
+      
+      <a href="https://www.instagram.com/somos_enredarte/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-11 h-11 rounded-full border border-off-white/15 flex items-center justify-center font-sans text-sm text-off-white/40 transition-all duration-200 hover:border-cream hover:text-cream"
+      >
+        ig
+      </a>
+
+    </div>
+
+    <!-- Separador -->
+    <div class="border-t border-off-white/8 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <span class="font-sans text-[0.65rem] tracking-wide text-off-white/30">
+        © 2025 Somos EnredArte · Manualidades de hilo y alambre
+      </span>
+      <span class="font-sans text-[0.65rem] tracking-wide text-off-white/30">
+        Hecho con ♥ y muchos puntos de crochet
+      </span>
+    </div>
+
+  </div>
+</footer>

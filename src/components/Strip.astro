@@ -1,0 +1,35 @@
+---
+const items = [
+  'Crochet artesanal',
+  'Bonsáis de alambre',
+  'Coronas florales',
+  'Ramos de lavanda',
+  'Piezas únicas',
+  'Hecho con amor',
+  'Inspirado en la naturaleza',
+];
+
+// Duplicamos para que el loop sea infinito
+const doubled = [...items, ...items];
+---
+
+<div class="bg-teal-deep overflow-hidden py-4">
+  <div class="flex gap-16 animate-marquee w-max">
+    {doubled.map(item => (
+      <span class="flex items-center gap-3 whitespace-nowrap font-sans text-xs font-light tracking-[0.18em] uppercase text-off-white/90">
+        <span class="w-1 h-1 rounded-full bg-cream/50 inline-block"></span>
+        {item}
+      </span>
+    ))}
+  </div>
+</div>
+
+<style>
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .animate-marquee {
+    animation: marquee 22s linear infinite;
+  }
+</style>

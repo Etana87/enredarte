@@ -1,0 +1,155 @@
+---
+const products = [
+  {
+    name: 'Bonsái floreciente',
+    category: 'Bonsái',
+    price: '18,00 €',
+    badge: 'Más vendido',
+    bg: 'linear-gradient(145deg, #d4e8d8, #a8c8b0)',
+  },
+  {
+    name: 'Ramo de lavanda',
+    category: 'Flores',
+    price: '12,00 €',
+    badge: null,
+    bg: 'linear-gradient(145deg, #e0d4ea, #c8b8d8)',
+  },
+  {
+    name: 'Corona primaveral',
+    category: 'Coronas',
+    price: '28,00 €',
+    badge: 'Nuevo',
+    bg: 'linear-gradient(145deg, #e8dfc8, #d4c8a8)',
+  },
+  {
+    name: 'Bandita floral',
+    category: 'Accesorios',
+    price: '15,00 €',
+    badge: null,
+    bg: 'linear-gradient(145deg, #c8ddd5, #98c0b0)',
+  },
+];
+---
+
+<section id="tienda" class="py-32 bg-off-white">
+  <div class="max-w-6xl mx-auto px-8">
+
+    <!-- Cabecera -->
+    <div class="text-center mb-20 fade-up">
+      <span class="font-sans text-sm tracking-[0.18em] uppercase text-teal-deep before:content-['—_'] after:content-['_—']">
+        Tienda
+      </span>
+      <h2 class="font-serif text-5xl font-light text-ink mt-4 leading-tight">
+        Lleva un trozo de<br/><em class="text-teal-deep not-italic">naturaleza</em> contigo
+      </h2>
+      <p class="font-sans text-sm font-light leading-relaxed text-muted max-w-md mx-auto mt-5">
+        Todas nuestras piezas son únicas y están hechas a mano. Si no encuentras lo que buscas, escríbenos y lo creamos para ti.
+      </p>
+    </div>
+
+    <!-- Grid de productos -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 fade-up" role="list" aria-label="Productos">
+      {products.map(product => (
+        <div class="group cursor-pointer" role="listitem">
+
+          <!-- Imagen -->
+          <div class="relative aspect-[3/4] rounded-sm overflow-hidden mb-5">
+            <div
+              class="w-full h-full flex items-center justify-center transition-transform duration-500 group-hover:scale-105"
+              style={`background: ${product.bg};`}
+            >
+              <svg viewBox="0 0 100 130" width="75" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="#3C756F" stroke-width="1.5" stroke-linecap="round">
+                  <path d="M50 118 Q47 92 44 72 Q41 55 50 42"/>
+                  <path d="M45 78 Q34 72 25 62"/>
+                  <path d="M47 60 Q58 53 63 42"/>
+                  <ellipse cx="23" cy="60" rx="11" ry="5" transform="rotate(-30 23 60)" fill="#539A81" opacity="0.7" stroke="none"/>
+                  <ellipse cx="63" cy="40" rx="10" ry="4.5" transform="rotate(25 63 40)" fill="#539A81" opacity="0.7" stroke="none"/>
+                  <ellipse cx="50" cy="28" rx="5" ry="9" fill="#E5CA8A" opacity="0.85" stroke="none"/>
+                  <ellipse cx="50" cy="56" rx="5" ry="9" fill="#E5CA8A" opacity="0.85" stroke="none"/>
+                  <ellipse cx="36" cy="42" rx="9" ry="5" fill="#E5CA8A" opacity="0.85" stroke="none"/>
+                  <ellipse cx="64" cy="42" rx="9" ry="5" fill="#E5CA8A" opacity="0.85" stroke="none"/>
+                  <circle cx="50" cy="42" r="7" fill="#905D44" stroke="none"/>
+                  <circle cx="50" cy="42" r="3" fill="#E5CA8A" opacity="0.5" stroke="none"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Badge -->
+            {product.badge && (
+              <span class="absolute top-3 left-3 font-sans text-sm font-medium tracking-widest uppercase px-2 py-1 bg-cream text-[#6B3E22] rounded-sm">
+                {product.badge}
+              </span>
+            )}
+
+            <!-- Overlay con botón -->
+            <div class="absolute inset-0 bg-ink/0 group-hover:bg-ink/20 transition-all duration-300 flex items-end justify-center pb-5">
+              <button
+                class="add-btn font-sans text-sm font-medium tracking-widest uppercase px-5 min-h-[44px] flex items-center bg-off-white text-ink rounded-sm opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 hover:bg-teal-deep hover:text-off-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-deep"
+                aria-label={`Añadir ${product.name} al carrito`}
+              >
+                Añadir
+              </button>
+            </div>
+          </div>
+
+          <!-- Info -->
+          <div class="font-sans text-sm font-light tracking-widest uppercase text-muted mb-1">
+            {product.category}
+          </div>
+          <div class="font-serif text-lg font-normal text-ink mb-2">
+            {product.name}
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="font-serif text-xl font-light text-teal-deep">
+              {product.price}
+            </div>
+            <button
+              class="add-btn font-sans text-sm font-medium tracking-widest uppercase text-teal-deep flex items-center gap-1 min-h-[44px] transition-all duration-200 hover:gap-2 border-none bg-transparent cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-deep"
+              aria-label={`Añadir ${product.name} al carrito`}
+            >
+              Añadir <span class="text-base leading-none" aria-hidden="true">+</span>
+            </button>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+    <!-- Botón ver más -->
+    <div class="text-center mt-16 fade-up">
+      
+      <a href="#contacto"
+        class="font-sans text-sm font-medium tracking-widest uppercase px-10 min-h-[44px] inline-flex items-center border border-teal-deep text-teal-deep rounded-sm transition-all duration-250 hover:bg-teal-deep hover:text-off-white hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-deep"
+      >
+        Ver toda la tienda
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.add-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const orig = btn.textContent ?? '';
+      btn.textContent = '✓ Añadido';
+      btn.style.color = 'var(--color-teal-deep)';
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.style.color = '';
+      }, 1800);
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 150);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
